@@ -1,0 +1,31 @@
+---
+- name: Setup Apache Web Server
+  hosts: myservers
+  become: yes
+  tasks:
+    - name: Install Apache
+      yum:
+        name: httpd
+        state: present
+
+    - name: Start and enable Apache
+      service:
+        name: httpd
+        state: started
+        enabled: yes
+
+    - name: Deploy custom homepage
+      copy:
+        dest: /var/www/html/index.html
+        content: |
+          <html>
+          <head>
+            <title>My Ansible Webserver</title>
+          </head>
+          <body style="font-family: Arial; text-align: center; margin-top: 50px;">
+            <h1 style="color: green;">🚀 Webserver Deployed via Ansible!</h1>
+            <p>This Apache webserver is automatically configured on AWS EC2 using Ansible.</p>
+            <p>~ Managed by Lalit</p>
+          </body>
+          </html>
+
